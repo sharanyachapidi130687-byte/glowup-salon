@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GlowUp – Soft Beauty Salon</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --rose:    #f4a7b0;
+      --blush:   #fce4ec;
+      --mauve:   #c2768e;
+      --dark:    #3a2030;
+      --cream:   #fff9f5;
+      --text:    #5a3045;
+      --light:   #fdf0f5;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(255,249,245,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244,167,176,0.25);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem; color: var(--mauve); letter-spacing: 1px;
+    }
+    .logo span { color: var(--rose); font-style: italic; }
+    nav ul { list-style: none; display: flex; gap: 36px; }
+    nav ul a {
+      text-decoration: none; font-size: .9rem; font-weight: 500;
+      color: var(--text); letter-spacing: .5px;
+      transition: color .3s;
+    }
+    nav ul a:hover { color: var(--mauve); }
+    .nav-btn {
+      background: var(--mauve); color: #fff;
+      border: none; padding: 10px 22px; border-radius: 30px;
+      font-family: 'DM Sans', sans-serif; font-size: .85rem;
+      cursor: pointer; transition: background .3s, transform .2s;
+    }
+    .nav-btn:hover { background: var(--dark); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 6% 60px;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(244,167,176,.35) 0%, transparent 60%),
+        radial-gradient(ellipse at 10% 80%, rgba(194,118,142,.18) 0%, transparent 55%),
+        var(--cream);
+      position: relative; overflow: hidden;
+    }
+    #hero::before {
+      content: '';
+      position: absolute; top: -80px; right: -80px;
+      width: 480px; height: 480px; border-radius: 50%;
+      background: rgba(252,228,236,.55);
+      animation: float 6s ease-in-out infinite;
+    }
+    #hero::after {
+      content: '';
+      position: absolute; bottom: -60px; left: 8%;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: rgba(244,167,176,.25);
+      animation: float 8s ease-in-out infinite reverse;
+    }
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-22px); }
+    }
+    .hero-content { max-width: 580px; position: relative; z-index: 2; animation: fadeUp .9s ease both; }
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(30px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(12px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 0 rgba(244,167,176,0); }
+      50% { box-shadow: 0 0 30px rgba(244,167,176,0.15); }
+    }
+    .hero-tag {
+      display: inline-block; background: var(--blush);
+      color: var(--mauve); font-size: .8rem; font-weight: 500;
+      letter-spacing: 2px; text-transform: uppercase;
+      padding: 6px 16px; border-radius: 20px; margin-bottom: 20px;
+      animation: popIn .8s ease both;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      line-height: 1.15; color: var(--dark); margin-bottom: 20px;
+      animation: popIn .9s ease both;
+    }
+    .hero-content p {
+      font-size: 1.05rem; line-height: 1.7; color: var(--text);
+      opacity: .85; margin-bottom: 36px; max-width: 440px;
+      animation: popIn 1s ease both;
+    }
+    .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-btns .btn-primary,
+    .hero-btns .btn-outline {
+      animation: popIn 1.1s ease both;
+    }
+    .hero-btns .btn-primary:hover,
+    .hero-btns .btn-outline:hover,
+    .btn-book:hover {
+      transform: translateY(-2px) scale(1.02);
+    }
+    .btn-book:hover { background: #fff; }
+    .hero-badges {
+      display: flex; gap: 28px; margin-top: 48px; flex-wrap: wrap;
+      animation: fadeUp 1.2s ease both;
+    }
+    .badge { text-align: center; }
+    .badge strong { font-size: 1.5rem; color: var(--mauve); display: block; font-family: 'Playfair Display', serif; }
+    .badge span { font-size: .8rem; color: var(--text); opacity:.7; }
+    .hero-content h1 em { color: var(--mauve); font-style: italic; }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 90px 6%; }
+    .section-label {
+      text-align: center; font-size: .78rem; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--rose);
+      font-weight: 500; margin-bottom: 10px;
+    }
+    .section-title {
+      text-align: center; font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--dark);
+      margin-bottom: 14px;
+    }
+    .section-sub {
+      text-align: center; max-width: 500px; margin: 0 auto 54px;
+      color: var(--text); opacity: .75; line-height: 1.7;
+    }
+
+    /* ── SERVICES ── */
+    #services { background: var(--light); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+    }
+    .service-card {
+      background: #fff; border-radius: 20px;
+      padding: 36px 28px; text-align: center;
+      border: 1px solid rgba(244,167,176,.25);
+      transition: transform .3s, box-shadow .3s;
+      animation: fadeUp .6s ease both;
+    }
+    .service-card:nth-child(1) { animation-delay: 0.1s; }
+    .service-card:nth-child(2) { animation-delay: 0.2s; }
+    .service-card:nth-child(3) { animation-delay: 0.3s; }
+    .service-card:nth-child(4) { animation-delay: 0.4s; }
+    .service-card:nth-child(5) { animation-delay: 0.5s; }
+    .service-card:nth-child(6) { animation-delay: 0.6s; }
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(194,118,142,.15);
+    }
+    .service-icon {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 20px;
+    }
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--dark); margin-bottom: 10px;
+    }
+    .service-card p { font-size: .88rem; line-height: 1.65; opacity:.75; }
+    .service-card .price {
+      display: inline-block; margin-top: 18px;
+      background: var(--blush); color: var(--mauve);
+      font-weight: 600; font-size: .9rem;
+      padding: 5px 16px; border-radius: 20px;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      display: flex; align-items: center; gap: 70px; flex-wrap: wrap;
+      background: var(--cream);
+    }
+    .about-img {
+      flex: 1; min-width: 280px;
+      background: linear-gradient(135deg, var(--blush), var(--rose));
+      border-radius: 30px; height: 420px; position: relative; overflow: hidden;
+    }
+    .about-img::after {
+      content: '✦';
+      position: absolute; bottom: 30px; right: 30px;
+      font-size: 5rem; color: rgba(255,255,255,.3);
+    }
+    .about-inner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+    .about-inner span { font-size: 5rem; }
+    .about-inner p { color: rgba(255,255,255,.85); font-size: 1rem; font-weight: 500; }
+    .about-text { flex: 1; min-width: 280px; }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem,3.5vw,2.6rem); color: var(--dark);
+      margin-bottom: 20px; line-height: 1.2;
+    }
+    .about-text p { line-height: 1.75; opacity: .8; margin-bottom: 16px; }
+    .about-features { display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+    .feat { display: flex; align-items: center; gap: 12px; font-size: .9rem; }
+    .feat-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--rose); flex-shrink: 0;
+    }
+
+    /* ── GALLERY ── */
+    #gallery { background: var(--light); }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto;
+      gap: 16px;
+    }
+    .gallery-item {
+      border-radius: 16px; overflow: hidden;
+      aspect-ratio: 1; position: relative;
+      transition: transform .3s;
+      animation: fadeUp .7s ease both;
+    }
+    .gallery-item:nth-child(1) { animation-delay: 0.15s; }
+    .gallery-item:nth-child(2) { animation-delay: 0.25s; }
+    .gallery-item:nth-child(3) { animation-delay: 0.35s; }
+    .gallery-item:nth-child(4) { animation-delay: 0.45s; }
+    .gallery-item:nth-child(5) { animation-delay: 0.55s; }
+    .gallery-item:first-child { grid-column: span 2; aspect-ratio: 2/1; }
+    .gallery-item:hover { transform: scale(1.02); }
+    .gallery-bg {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform .4s;
+    }
+    .gallery-item:hover .gallery-bg { transform: scale(1.08); }
+    .g1 { background: linear-gradient(135deg,#fce4ec,#f8bbd0); }
+    .g2 { background: linear-gradient(135deg,#f8bbd0,#f48fb1); }
+    .g3 { background: linear-gradient(135deg,#e1bee7,#ce93d8); }
+    .g4 { background: linear-gradient(135deg,#ffccbc,#ffab91); }
+    .g5 { background: linear-gradient(135deg,#b2dfdb,#80cbc4); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: rgba(58,32,48,0);
+      display: flex; align-items: flex-end; padding: 20px;
+      transition: background .3s;
+    }
+    .gallery-item:hover .gallery-overlay { background: rgba(58,32,48,.35); }
+    .gallery-overlay span {
+      color: #fff; font-family: 'Playfair Display', serif;
+      font-size: 1rem; opacity: 0; transform: translateY(8px);
+      transition: all .3s;
+    }
+    .gallery-item:hover .gallery-overlay span { opacity: 1; transform: translateY(0); }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: var(--cream); }
+    .testi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+      gap: 24px;
+    }
+    .testi-card {
+      background: #fff; border-radius: 20px;
+      padding: 32px 28px;
+      border: 1px solid rgba(244,167,176,.2);
+      transition: transform .3s;
+      animation: fadeUp .7s ease both;
+    }
+    .testi-card:nth-child(1) { animation-delay: 0.1s; }
+    .testi-card:nth-child(2) { animation-delay: 0.2s; }
+    .testi-card:nth-child(3) { animation-delay: 0.3s; }
+    .testi-card:hover { transform: translateY(-4px); }
+    .stars { color: #f4a7b0; font-size: 1rem; margin-bottom: 14px; letter-spacing: 2px; }
+    .testi-card p { font-style: italic; line-height: 1.7; opacity:.8; margin-bottom: 20px; }
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--blush);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .testi-author strong { display: block; font-size: .9rem; color: var(--dark); }
+    .testi-author span { font-size: .78rem; opacity:.6; }
+
+    /* ── BOOKING ── */
+    #booking {
+      background: linear-gradient(135deg, var(--mauve), var(--dark));
+      color: #fff; text-align: center;
+      border-radius: 32px; margin: 0 4%; padding: 80px 6%;
+    }
+    #booking .section-label { color: var(--rose); }
+    #booking .section-title { color: #fff; }
+    #booking .section-sub { color: rgba(255,255,255,.75); }
+    .booking-form {
+      display: flex; flex-wrap: wrap; gap: 16px;
+      justify-content: center; max-width: 720px; margin: 0 auto;
+      animation: fadeUp .8s ease both;
+    }
+    .booking-form input, .booking-form select {
+      flex: 1; min-width: 200px;
+      padding: 14px 20px; border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.12);
+      color: #fff; font-family: 'DM Sans', sans-serif;
+      font-size: .9rem; outline: none;
+      transition: border-color .3s;
+    }
+    .booking-form input::placeholder { color: rgba(255,255,255,.55); }
+    .booking-form input:focus, .booking-form select:focus {
+      border-color: var(--rose);
+    }
+    .booking-form select option { background: var(--dark); color: #fff; }
+    .booking-form .booking-message {
+      width: 100%; text-align: left;
+      margin-top: 10px; font-size: .95rem;
+      color: rgba(255,255,255,.9); min-height: 24px;
+    }
+    .btn-book {
+      padding: 14px 36px; background: var(--rose);
+      color: var(--dark); font-weight: 600;
+      border: none; border-radius: 12px;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem;
+      cursor: pointer; transition: background .3s, transform .2s;
+    }
+    .btn-book:hover { background: #fff; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark); color: rgba(255,255,255,.7);
+      padding: 60px 6% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px; margin-bottom: 48px;
+    }
+    .footer-brand .logo { font-size: 1.4rem; display: block; margin-bottom: 14px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.7; max-width: 240px; }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      color: #fff; margin-bottom: 18px; font-size: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col ul a { text-decoration: none; color: rgba(255,255,255,.6); font-size: .88rem; transition: color .3s; }
+    .footer-col ul a:hover { color: var(--rose); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px; text-align: center;
+      font-size: .82rem; opacity: .5;
+    }
+    .social-links { display: flex; gap: 14px; margin-top: 20px; }
+    .social-links a {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; font-size: 1rem;
+      transition: background .3s, transform .2s;
+    }
+    .social-links a:hover { background: var(--rose); transform: translateY(-2px); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-item:first-child { grid-column: span 2; }
+      #about { flex-direction: column; }
+      #booking { margin: 0 2%; padding: 60px 5%; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr; }
+      .gallery-item:first-child { grid-column: span 1; aspect-ratio: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <div class="logo">Glow<span>Up</span></div>
+  <ul>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#booking">Book Now</a></li>
+  </ul>
+  <button class="nav-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-content">
+    <span class="hero-tag">✦ Welcome to GlowUp</span>
+    <h1>Where Beauty<br>Meets <em>Elegance</em></h1>
+    <p>Discover premium beauty treatments designed to bring out your natural glow. From hair to nails — we take care of it all.</p>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-primary">Book a Session</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+    <div class="hero-badges">
+      <div class="badge"><strong>500+</strong><span>Happy Clients</span></div>
+      <div class="badge"><strong>12+</strong><span>Treatments</span></div>
+      <div class="badge"><strong>5★</strong><span>Rated Salon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <p class="section-label">✦ What We Offer</p>
+  <h2 class="section-title">Our Premium Services</h2>
+  <p class="section-sub">Indulge in world-class beauty services delivered by expert professionals in a relaxing environment.</p>
+
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">💇‍♀️</div>
+      <h3>Hair Styling</h3>
+      <p>Cuts, colour, blowouts, and treatments tailored to your hair type and style goals.</p>
+      <span class="price">From ₹499</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <h3>Nail Art</h3>
+      <p>Gel, acrylic, nail extensions, and custom nail art designs for every occasion.</p>
+      <span class="price">From ₹299</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <h3>Facials & Glow</h3>
+      <p>Brightening, anti-aging, and deep cleansing facials using premium skincare products.</p>
+      <span class="price">From ₹699</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🌿</div>
+      <h3>Spa & Massage</h3>
+      <p>Relaxing full-body massages, back treatments, and aromatherapy sessions.</p>
+      <span class="price">From ₹899</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🪮</div>
+      <h3>Waxing & Threading</h3>
+      <p>Smooth, clean results with expert waxing and precise eyebrow threading.</p>
+      <span class="price">From ₹149</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💍</div>
+      <h3>Bridal Package</h3>
+      <p>Complete bridal makeover — hair, makeup, skin prep, and on-day styling.</p>
+      <span class="price">From ₹3999</span>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="about-img">
+    <div class="about-inner">
+      <span>✨</span>
+      <p>Luxurious salon space for your next pampering session.</p>
+    </div>
+  </div>
+  <div class="about-text">
+    <p class="section-label" style="text-align:left">✦ Our Story</p>
+    <h2>Beauty Is Our<br><em style="font-style:italic; color:var(--mauve)">Passion &amp; Purpose</em></h2>
+    <p>GlowUp was founded with one simple mission — to make every person who walks through our doors feel absolutely radiant. We combine modern techniques with luxurious care.</p>
+    <p>Our team of certified stylists and beauty experts bring years of experience and a love for their craft to every appointment.</p>
+    <div class="about-features">
+      <div class="feat"><div class="feat-dot"></div><span>Certified & experienced beauty professionals</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Premium, cruelty-free beauty products</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Hygienic & comfortable salon environment</span></div>
+      <div class="feat"><div class="feat-dot"></div><span>Customized treatments for every skin & hair type</span></div>
+    </div>
+    <a href="#booking" class="btn-primary" style="display:inline-block; margin-top:8px;">Book Your Visit</a>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section id="gallery">
+  <p class="section-label">✦ Our Work</p>
+  <h2 class="section-title">Transformations Gallery</h2>
+  <p class="section-sub">A glimpse of the magic we create — every visit, every client, every look.</p>
+
+  <div class="gallery-grid">
+    <div class="gallery-item">
+       <img src="https://www.fabulive.com/cdn/shop/articles/ChatGPT_Image_Jan_26_2026_04_19_46_PM.png?v=1769429983&width=1100" width="100%">
+      <div class="gallery-overlay"><span>Hair Transformation</span></div>
+    </div>
+    <div class="gallery-item">
+       <img src="https://static.wixstatic.com/media/0e2fc5_93d2154ddedc4879baef0eba6648b161~mv2.jpg/v1/fill/w_571,h_494,al_c,lg_1,q_80/0e2fc5_93d2154ddedc4879baef0eba6648b161~mv2.jpg" width="100%">
+      <div class="gallery-overlay"><span>Nail Art</span></div>
+    </div>
+    <div class="gallery-item">
+      <img src="https://www.jiomart.com/images/product/original/rvqpncvcx4/shills-professional-facial-kit-rice-product-images-orvqpncvcx4-p612696585-2-202511031717.jpg?im=Resize=(1000,1000)" width="100%">
+      <div class="gallery-overlay"><span>Glow Facial</span></div>
+    </div>
+    <div class="gallery-item">
+       <img src="https://i.pinimg.com/736x/ae/71/d5/ae71d5073944b0d834c0e216ab9be9aa.jpg" width="100%">
+      <div class="gallery-overlay"><span>Bridal Makeover</span></div>
+    </div>
+    <div class="gallery-item">
+       <img src="https://cdn.dribbble.com/userupload/47143102/file/652df0ea0e8be8c87e33fa56375a6b54.png?format=webp&resize=400x300&vertical=center" width="100%">
+      <div class="gallery-overlay"><span>Spa Treatment</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <p class="section-label">✦ Client Love</p>
+  <h2 class="section-title">What Our Clients Say</h2>
+  <p class="section-sub">Real experiences from real clients who trust GlowUp for their beauty needs.</p>
+
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Absolutely loved my bridal package! The team made me feel like a queen on my special day. Every detail was perfect."</p>
+      <div class="testi-author">
+        <div class="avatar">👰</div>
+        <div><strong>ankitha.pasula</strong><span>Bridal Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Best facial I've ever had! My skin literally glowed for weeks. The ambience is so relaxing — I never want to leave!"</p>
+      <div class="testi-author">
+        <div class="avatar">🌸</div>
+        <div><strong>srija.alluri</strong><span>Regular Client</span></div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"The nail art here is unmatched. Super creative designs and the staff is so friendly. My go-to salon every month!"</p>
+      <div class="testi-author">
+        <div class="avatar">💅</div>
+        <div><strong>janani.j</strong><span>Nail Art Client</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="booking">
+  <p class="section-label">✦ Reserve Your Spot</p>
+  <h2 class="section-title">Book an Appointment</h2>
+  <p class="section-sub">Ready for your glow-up? Fill in the form and we'll confirm your slot within 24 hours.</p>
+
+  <form class="booking-form" id="bookingForm">
+    <input type="text" id="bookingName" name="name" placeholder="Your Name" required />
+    <input type="tel" id="bookingPhone" name="phone" placeholder="Phone Number" required pattern="[0-9]{10}" />
+    <input type="email" id="bookingEmail" name="email" placeholder="Email Address" required />
+    <select id="bookingService" name="service" required>
+      <option value="" disabled selected>Select Service</option>
+      <option>Hair Styling</option>
+      <option>Nail Art</option>
+      <option>Facial & Glow</option>
+      <option>Spa & Massage</option>
+      <option>Waxing & Threading</option>
+      <option>Bridal Package</option>
+    </select>
+    <input type="date" id="bookingDate" name="date" required />
+    <button type="submit" class="btn-book">Confirm Booking ✦</button>
+    <div id="bookingMessage" class="booking-message" aria-live="polite"></div>
+  </form>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <span class="logo">Glow<span>Up</span></span>
+      <p>Your destination for premium beauty services. We believe every person deserves to feel their most beautiful self.</p>
+      <div class="social-links">
+        <a href="#">📘</a>
+        <a href="#">📸</a>
+        <a href="#">🐦</a>
+        <a href="#">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Hair Styling</a></li>
+        <li><a href="#">Nail Art</a></li>
+        <li><a href="#">Facials</a></li>
+        <li><a href="#">Spa & Massage</a></li>
+        <li><a href="#">Bridal Package</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#booking">Book Now</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 Rajkot, Gujarat</a></li>
+        <li><a href="#">📞 +91 91771 91984</a></li>
+        <li><a href="#">✉️ hello@glowup.in</a></li>
+        <li><a href="#">🕐 Mon–Sat: 9am–8pm</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 GlowUp Soft Beauty Salon. All rights reserved. Made with 🌸 in Rajkot.</p>
+  </div>
+</footer>
+
+<script>
+  const bookingForm = document.getElementById('bookingForm');
+  const bookingMessage = document.getElementById('bookingMessage');
+  const bookingDate = document.getElementById('bookingDate');
+
+  const today = new Date().toISOString().split('T')[0];
+  bookingDate.setAttribute('min', today);
+
+  bookingForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById('bookingName').value.trim();
+    const phone = document.getElementById('bookingPhone').value.trim();
+    const email = document.getElementById('bookingEmail').value.trim();
+    const service = document.getElementById('bookingService').value;
+    const date = bookingDate.value;
+
+    if (!name || !phone || !email || !service || !date) {
+      bookingMessage.textContent = 'Please complete all booking details before confirming.';
+      return;
+    }
+
+    bookingMessage.textContent = `Thank you, ${name}! Your ${service} booking for ${date} is received. We will contact you soon.`;
+    bookingForm.reset();
+    bookingDate.setAttribute('min', today);
+  });
+</script>
+
+</body>
+</html>
